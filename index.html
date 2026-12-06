@@ -29,7 +29,6 @@
       max-width: 520px;
     }
 
-    /* Header */
     .header {
       text-align: center;
       margin-bottom: 36px;
@@ -52,7 +51,6 @@
       font-weight: 500;
     }
 
-    /* Views */
     .view {
       display: none;
     }
@@ -61,7 +59,6 @@
       display: block;
     }
 
-    /* Menu Cards */
     .menu-grid {
       display: grid;
       gap: 14px;
@@ -113,7 +110,6 @@
       margin-top: 2px;
     }
 
-    /* Back button */
     .back-btn {
       display: inline-flex;
       align-items: center;
@@ -135,7 +131,6 @@
       color: #f3e8ff;
     }
 
-    /* APKs Links */
     .links {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -220,7 +215,6 @@
       }
     }
 
-    /* Badge */
     .badge {
       display: inline-block;
       background: linear-gradient(135deg, #8b5cf6, #7c3aed);
@@ -234,7 +228,6 @@
       letter-spacing: 0.3px;
     }
 
-    /* Paid Packs */
     .section-title {
       font-size: 1rem;
       font-weight: 600;
@@ -297,15 +290,41 @@
       opacity: 0.7;
     }
 
-    /* Tutorials placeholder */
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      color: #a89bb8;
-      font-size: 0.95rem;
+    .tutorial-card {
+      background: rgba(139, 92, 246, 0.08);
+      border: 1px solid rgba(167, 139, 250, 0.18);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
     }
 
-    /* Footer */
+    .tutorial-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #f3e8ff;
+      margin-bottom: 12px;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 177.78%; /* 9:16 for Shorts */
+      height: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 10px;
+    }
+
     .footer {
       text-align: center;
       margin-top: 40px;
@@ -344,7 +363,6 @@
       box-shadow: 0 6px 20px rgba(88, 101, 242, 0.4);
     }
 
-    /* Red Toast Popup */
     .toast {
       position: fixed;
       bottom: 30px;
@@ -377,7 +395,7 @@
       <p class="subtitle">Downloads & Guides</p>
     </div>
 
-    <!-- ==================== MAIN MENU ==================== -->
+    <!-- MAIN MENU -->
     <div id="view-menu" class="view active">
       <div class="menu-grid">
         <div class="menu-card" onclick="showView('apks')">
@@ -406,7 +424,7 @@
       </div>
     </div>
 
-    <!-- ==================== APKS VIEW ==================== -->
+    <!-- APKS VIEW -->
     <div id="view-apks" class="view">
       <button class="back-btn" onclick="showView('menu')">← Back</button>
 
@@ -512,19 +530,27 @@
       </div>
     </div>
 
-    <!-- ==================== TUTORIALS VIEW ==================== -->
+    <!-- TUTORIALS VIEW -->
     <div id="view-tutorials" class="view">
       <button class="back-btn" onclick="showView('menu')">← Back</button>
-      <div class="empty-state">
-        Tutorials coming soon...
+
+      <div class="tutorial-card">
+        <div class="tutorial-title">How to Install APKs on Meta Quest</div>
+        <div class="video-wrapper">
+          <iframe 
+            src="https://www.youtube.com/embed/bGS9XTz1Hn0" 
+            title="How to Install APKs on Meta Quest"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
       </div>
     </div>
 
-    <!-- ==================== PAID PACKS VIEW ==================== -->
+    <!-- PAID PACKS VIEW -->
     <div id="view-paid" class="view">
       <button class="back-btn" onclick="showView('menu')">← Back</button>
 
-      <!-- £2 Section -->
       <div class="section-title">
         <span class="price-tag">£2</span>
         <span>Pack</span>
@@ -554,7 +580,6 @@
         </button>
       </div>
 
-      <!-- £5 Section -->
       <div class="section-title">
         <span class="price-tag">£5</span>
         <span>Pack</span>
@@ -588,7 +613,6 @@
       </div>
     </div>
 
-    <!-- Footer (always visible) -->
     <div class="footer">
       <div class="footer-message">FOR MORE APKS JOIN THE DISCORD SERVER</div>
       <a href="https://discord.gg/VUstsxKEuF" class="discord-btn" target="_blank" rel="noopener">
@@ -597,7 +621,6 @@
     </div>
   </div>
 
-  <!-- Red Toast -->
   <div id="toast" class="toast">Please Join The Discord To Unlock!</div>
 
   <script>
